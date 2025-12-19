@@ -1,0 +1,96 @@
+{
+  "name": "historytree",
+  "displayName": "History Tree",
+  "description": "A Cursor extension with a custom tree view",
+  "version": "0.0.1",
+  "publisher": "julienandreu",
+  "license": "MIT",
+  "author": {
+    "name": "Julien Andreu",
+    "email": "julienandreu@me.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/julienandreu/historytree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/julienandreu/historytree/issues"
+  },
+  "homepage": "https://github.com/julienandreu/historytree#readme",
+  "keywords": [
+    "cursor",
+    "vscode",
+    "extension",
+    "history",
+    "undo",
+    "tree",
+    "file-history",
+    "timeline"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "historyTree",
+          "name": "History Tree",
+          "when": "true"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "historyTree.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "historyTree.refresh",
+          "when": "view == historyTree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "historyTree.refresh",
+          "when": "view == historyTree",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc",
+    "watch": "tsc -watch",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "package": "vsce package --allow-missing-repository",
+    "code:install": "npm run build && npm run package && code --install-extension historytree-*.vsix",
+    "cursor:install": "npm run build && npm run package && cursor --install-extension historytree-*.vsix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "@vscode/vsce": "^2.26.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.50.0"
+  },
+  "dependencies": {}
+}
